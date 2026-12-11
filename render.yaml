@@ -1,0 +1,36 @@
+services:
+  - type: worker
+    name: copytrade-bot
+    runtime: node
+    plan: starter
+    region: virginia
+    buildCommand: bash build.sh
+    startCommand: cd app && node bin/render-start.js
+    autoDeployTrigger: commit
+    numInstances: 1
+    disk:
+      name: copytrade-state
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: USER_ID
+        value: te
+      - key: MAIN_WALLET
+        value: 8RrMaJXYwANd4zEskfPQuSYE35dTzaYtuwyKz3ewcZQx
+      - key: DATA_DIR
+        value: /var/data
+      - key: APP_REF
+        value: "5df7cdd6f7671d47c70d0b08af8c7553ff54e43d"
+      # set outside git (Render env vars, never committed):
+      - key: DEPLOY_KEY
+        sync: false
+      - key: BOT_ENABLED
+        sync: false
+      - key: WALLETS_JSON
+        sync: false
+      - key: FUNDER_JSON
+        sync: false
+      - key: RPC_URL
+        sync: false
