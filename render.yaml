@@ -22,7 +22,7 @@ services:
       - key: DATA_DIR
         value: /var/data
       - key: APP_REF
-        value: "83ca1803d4d49e8fbfa424e725e2cc80bfa84a83"
+        value: "a182b37a3d54e64e2b971c6ba9911f36953ba32b"
       # set outside git (Render env vars, never committed):
       - key: DEPLOY_KEY
         sync: false
